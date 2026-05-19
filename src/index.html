@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goal Chat Agent</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="goal-panel">
+        <div class="panel-header">
+          <p class="eyebrow">Goal Card</p>
+          <h1>目标导向回复助手</h1>
+          <p class="subtle">只在你点击生成时，抓取当前聊天窗口并生成建议回复。</p>
+        </div>
+
+        <form id="goal-form" class="goal-form">
+          <label>
+            <span>目标</span>
+            <input name="goal" placeholder="例如：请假成功" required />
+          </label>
+          <label>
+            <span>我的身份</span>
+            <input name="userRole" placeholder="例如：学生" required />
+          </label>
+          <label>
+            <span>对方身份</span>
+            <input name="otherRole" placeholder="例如：老师" required />
+          </label>
+          <label>
+            <span>关系</span>
+            <input name="relationship" placeholder="例如：尊重但不熟" />
+          </label>
+          <label>
+            <span>语气</span>
+            <input name="tone" placeholder="例如：礼貌、真诚、有分寸" />
+          </label>
+          <label>
+            <span>限制</span>
+            <textarea
+              name="constraints"
+              rows="3"
+              placeholder="例如：不要编造重病，不要显得强硬"
+            ></textarea>
+          </label>
+          <label>
+            <span>推进策略</span>
+            <textarea
+              name="successStrategy"
+              rows="3"
+              placeholder="例如：先共情，再解释，再给替代方案"
+            ></textarea>
+          </label>
+        </form>
+      </aside>
+
+      <section class="workspace">
+        <div class="toolbar">
+          <button id="capture-generate-button" class="primary">抓取当前聊天并生成</button>
+          <button id="rewrite-button" class="ghost" disabled>重写当前选中回复</button>
+          <input id="rewrite-instruction" placeholder="例如：更委婉一点，更像真人" />
+        </div>
+
+        <div class="status-card">
+          <div>
+            <p class="eyebrow">Active Window</p>
+            <h2 id="window-title">未检测</h2>
+            <p id="window-meta" class="subtle">请先切到目标聊天窗口</p>
+          </div>
+          <div id="capture-badge" class="badge badge-idle">等待触发</div>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-title-row">
+              <h3>聊天上下文</h3>
+              <span id="history-meta" class="subtle">无数据</span>
+            </div>
+            <pre id="conversation-preview" class="conversation-preview">尚未抓取聊天内容。</pre>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title-row">
+              <h3>候选回复</h3>
+              <span id="generation-meta" class="subtle">等待生成</span>
+            </div>
+            <div id="reply-list" class="reply-list"></div>
+          </section>
+        </div>
+
+        <section class="panel session-panel">
+          <div class="panel-title-row">
+            <h3>最近会话缓存</h3>
+            <button id="refresh-session-button" class="ghost small">刷新</button>
+          </div>
+          <div id="session-list" class="session-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+  </html>

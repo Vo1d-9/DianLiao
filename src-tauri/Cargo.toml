@@ -1,0 +1,36 @@
+[package]
+name = "chat-goal-agent"
+version = "0.1.0"
+description = "A Windows-first goal-oriented chat reply assistant"
+authors = ["OpenAI Codex"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77"
+
+[package.metadata]
+
+[build-dependencies]
+tauri-build = { version = "2.0.1", features = [] }
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+directories = "5.0"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri = { version = "2.0.2", features = [] }
+tokio = { version = "1.42", features = ["macros", "rt-multi-thread", "process", "time"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
+windows = { version = "0.58", features = [
+  "Win32_Foundation",
+  "Win32_System_Com",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Accessibility",
+  "Win32_System_Threading"
+] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
